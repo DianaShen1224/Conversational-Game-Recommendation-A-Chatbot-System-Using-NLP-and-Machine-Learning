@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Steam Game Recommender</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #1b2838;
+      color: #c6d4df;
+      min-height: 100vh;
+    }
+
+    /* ── Navbar ── */
+    nav {
+      background: #171a21;
+      padding: 16px 40px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid #2a475e;
+    }
+    nav img {
+      height: 32px;
+    }
+    nav span {
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+    }
+    nav .badge {
+      background: #4c6b22;
+      color: #a4d007;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(135deg, #1b2838 0%, #2a475e 100%);
+      padding: 80px 40px;
+      text-align: center;
+      border-bottom: 1px solid #2a475e;
+    }
+    .hero h1 {
+      font-size: 42px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+    .hero h1 span { color: #66c0f4; }
+    .hero p {
+      font-size: 17px;
+      color: #8ba5b9;
+      max-width: 560px;
+      margin: 0 auto 32px;
+      line-height: 1.6;
+    }
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+    .hero-tags span {
+      background: #2a475e;
+      border: 1px solid #4a90b8;
+      color: #66c0f4;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+    }
+
+    /* ── Features ── */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 60px 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .feature-card {
+      background: #16202d;
+      border: 1px solid #2a475e;
+      border-radius: 10px;
+      padding: 28px 24px;
+      transition: border-color 0.2s;
+    }
+    .feature-card:hover { border-color: #66c0f4; }
+    .feature-card .icon {
+      font-size: 32px;
+      margin-bottom: 14px;
+    }
+    .feature-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+    .feature-card p {
+      font-size: 13px;
+      color: #8ba5b9;
+      line-height: 1.5;
+    }
+
+    /* ── How to use ── */
+    .how-to {
+      background: #16202d;
+      border-top: 1px solid #2a475e;
+      border-bottom: 1px solid #2a475e;
+      padding: 60px 40px;
+      text-align: center;
+    }
+    .how-to h2 {
+      font-size: 26px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 40px;
+    }
+    .steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .step {
+      background: #1b2838;
+      border: 1px solid #2a475e;
+      border-radius: 10px;
+      padding: 20px 24px;
+      width: 200px;
+      text-align: left;
+    }
+    .step .num {
+      font-size: 28px;
+      font-weight: 800;
+      color: #66c0f4;
+      margin-bottom: 8px;
+    }
+    .step p {
+      font-size: 13px;
+      color: #8ba5b9;
+      line-height: 1.5;
+    }
+    .step code {
+      display: block;
+      margin-top: 8px;
+      background: #2a475e;
+      color: #a4d007;
+      padding: 6px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #4a6b8a;
+      font-size: 13px;
+      border-top: 1px solid #2a475e;
+    }
+
+    /* ── Dialogflow messenger overrides ── */
+    df-messenger {
+      --df-messenger-bot-message: #2a475e;
+      --df-messenger-button-titlebar-color: #1b2838;
+      --df-messenger-chat-background-color: #1b2838;
+      --df-messenger-font-color: #c6d4df;
+      --df-messenger-send-icon: #66c0f4;
+      --df-messenger-user-message: #4c6b22;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+      <circle cx="16" cy="16" r="16" fill="#1b2838"/>
+      <circle cx="16" cy="16" r="10" fill="#66c0f4" opacity="0.3"/>
+      <circle cx="16" cy="16" r="5" fill="#66c0f4"/>
+    </svg>
+    <span>Steam Game Recommender</span>
+    <span class="badge">AI Powered</span>
+  </nav>
+
+  <!-- Hero -->
+  <div class="hero">
+    <h1>Find Your Next<br><span>Favourite Game</span></h1>
+    <p>
+      Our AI-powered chatbot analyses 35,000+ Steam games
+      to recommend titles you will love based on your taste,
+      genre, and playstyle.
+    </p>
+    <div class="hero-tags">
+      <span>🎮 Action</span>
+      <span>🧙 RPG</span>
+      <span>👻 Horror</span>
+      <span>🧩 Puzzle</span>
+      <span>🏆 Strategy</span>
+      <span>🌍 Open World</span>
+      <span>🔫 Shooter</span>
+      <span>👥 Multiplayer</span>
+    </div>
+  </div>
+
+  <!-- Feature cards -->
+  <div class="features">
+    <div class="feature-card">
+      <div class="icon">🎯</div>
+      <h3>Genre-Based Discovery</h3>
+      <p>Tell us what genre you enjoy and we surface the highest-rated games in that category.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">🔍</div>
+      <h3>Game Similarity Search</h3>
+      <p>Love a specific game? We find titles with similar descriptions, tags and gameplay style.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">🤖</div>
+      <h3>Natural Language</h3>
+      <p>Just chat normally — "I like Hades, what else should I play?" is all it takes.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">⚡</div>
+      <h3>Instant Results</h3>
+      <p>Powered by TF-IDF, cosine similarity and KNN — recommendations in under a second.</p>
+    </div>
+  </div>
+
+  <!-- How to use -->
+  <div class="how-to">
+    <h2>How to Use the Chatbot</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="num">01</div>
+        <p>Click the chat icon at the bottom right to open the bot</p>
+      </div>
+      <div class="step">
+        <div class="num">02</div>
+        <p>Browse by genre</p>
+        <code>"Show me horror games"</code>
+      </div>
+      <div class="step">
+        <div class="num">03</div>
+        <p>Find similar games</p>
+        <code>"I like Resident Evil"</code>
+      </div>
+      <div class="step">
+        <div class="num">04</div>
+        <p>Get instant personalised recommendations with ratings and prices</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    Built with Python · scikit-learn · TF-IDF · Dialogflow · Steam Dataset
+  </footer>
+
+  <!-- Dialogflow Messenger -->
+  <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+  <df-messenger
+    intent="WELCOME"
+    chat-title="SteamGameRecommandation"
+    agent-id="b999b8e1-e6d8-47f9-a8c3-28e8b45ed0ee"
+    language-code="en"
+  ></df-messenger>
+
+</body>
+</html>
