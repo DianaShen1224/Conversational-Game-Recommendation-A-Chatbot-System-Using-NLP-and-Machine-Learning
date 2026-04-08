@@ -119,7 +119,8 @@ You can interact with the chatbot through Dialogflow once the webhook is configu
 
 *   If ngrok connection fails, ensure your `NGROK_TOKEN` is correct and you have an active ngrok account.
 *   If game recommendations are not found, check the game name for typos or try a more common title.
-*   For Dialogflow issues, verify the webhook URL is correctly configured and the intent names match those expected by the Flask app (`Default Welcome Intent`, `RecommendGames`).
+*   For Dialogflow issues, verify the webhook URL is correctly configured, and the intent names match those expected by the Flask app (`Default Welcome Intent`, `RecommendGames`).
+*   If Dialogflow does not show the chat, please run the `Steam_Chatbot_Colab.ipynb` again to reconnect.
 
 
 ## References
