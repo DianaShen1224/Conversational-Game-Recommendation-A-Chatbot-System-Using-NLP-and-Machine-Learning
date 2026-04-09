@@ -1,4 +1,4 @@
-# Group 21 Final Project: Steam Game Recommendation System
+# Steam Game Recommendation System
 
 ## Overview
 This project implements and evaluates various game recommendation systems using the Steam games dataset. The goal is to provide personalized game suggestions to users based on content-based and collaborative filtering approaches.
